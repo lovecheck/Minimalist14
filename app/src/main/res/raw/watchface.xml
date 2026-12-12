@@ -1,40 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450">
-    <Scene backgroundColor="#000000">
-        <DigitalClock x="35" y="58" width="380" height="150">
-            <TimeText format="HH:mm" align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="112" weight="NORMAL" color="#FFFFFFFF" />
-            </TimeText>
-        </DigitalClock>
-        <PartText x="322" y="174" width="92" height="42">
-            <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="34" color="#FF9A9AA2">
-                    <Template>%s<Parameter expression="[SECOND_Z]" /></Template>
-                </Font>
-            </Text>
-        </PartText>
-        <!-- TODO: implement the 14-day rolling calendar with a blue current-date pill. -->
-        <PartText x="40" y="218" width="370" height="44">
-            <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="18" color="#FF77777F">
-                    <![CDATA[14-DAY CALENDAR — TODO]]>
-                </Font>
-            </Text>
-        </PartText>
-        <PartText x="55" y="315" width="160" height="62">
-            <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="36" color="#FFFFFFFF">
-                    <Template>%s<Parameter expression="[STEP_COUNT]" /></Template>
-                </Font>
-            </Text>
-        </PartText>
-        <PartText x="235" y="315" width="160" height="62">
-            <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="36" color="#FFFFFFFF">
-                    <Template>%s%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
-                </Font>
-            </Text>
-        </PartText>
-        <!-- AOD time/date-only composition still needs final implementation and validation. -->
+    <Scene backgroundColor="#FF000000">
+        <!-- Interactive mode -->
+        <Group name="interactive_content" x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+
+            <DigitalClock x="35" y="105" width="380" height="120">
+                <TimeText x="0" y="0" width="380" height="120"
+                    format="hh:mm" hourFormat="24" align="CENTER" verticalAlign="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="104" weight="NORMAL" color="#FFFFFFFF" />
+                </TimeText>
+            </DigitalClock>
+
+            <PartText x="322" y="207" width="92" height="42">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="30" color="#FFB0B0B0">
+                        <Template>%s<Parameter expression="[SECOND_Z]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <!-- Calendar is intentionally not faked: rolling 14-day date arithmetic
+                 must be implemented and validated before release. -->
+
+            <PartText x="48" y="322" width="170" height="58">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="34" color="#FFFFFFFF">
+                        <Template>%s<Parameter expression="[STEP_COUNT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+            <PartText x="232" y="322" width="170" height="58">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="34" color="#FFFFFFFF">
+                        <Template>%s%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- Ambient mode: only time and today's date remain visible. -->
+        <Group name="ambient_content" x="0" y="0" width="450" height="450" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255" />
+
+            <DigitalClock x="35" y="125" width="380" height="112">
+                <TimeText x="0" y="0" width="380" height="112"
+                    format="hh:mm" hourFormat="24" align="CENTER" verticalAlign="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="96" weight="NORMAL" color="#FFFFFFFF" />
+                </TimeText>
+            </DigitalClock>
+
+            <PartText x="190" y="260" width="70" height="54">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="38" color="#FFFFFFFF">
+                        <Template>%s<Parameter expression="[DAY]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
     </Scene>
 </WatchFace>
