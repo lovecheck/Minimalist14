@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+    <Scene backgroundColor="#000000">
+        <DigitalClock x="35" y="58" width="380" height="150">
+            <TimeText format="HH:mm" align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="112" weight="NORMAL" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <PartText x="322" y="174" width="92" height="42">
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="34" color="#FF9A9AA2">
+                    <Template>%s<Parameter expression="[SECOND_Z]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+        <!-- TODO: implement the 14-day rolling calendar with a blue current-date pill. -->
+        <PartText x="40" y="218" width="370" height="44">
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="18" color="#FF77777F">
+                    <![CDATA[14-DAY CALENDAR — TODO]]>
+                </Font>
+            </Text>
+        </PartText>
+        <PartText x="55" y="315" width="160" height="62">
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="36" color="#FFFFFFFF">
+                    <Template>%s<Parameter expression="[STEP_COUNT]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+        <PartText x="235" y="315" width="160" height="62">
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="36" color="#FFFFFFFF">
+                    <Template>%s%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+        <!-- AOD time/date-only composition still needs final implementation and validation. -->
+    </Scene>
+</WatchFace>
