@@ -31,6 +31,13 @@ jobs:
         with:
           gradle-version: "8.13"
 
+      - name: Validate Watch Face Format XML
+        run: |
+          git clone --depth 1 https://github.com/google/watchface.git /tmp/google-watchface
+          cd /tmp/google-watchface/third_party/wff
+          ./gradlew :specification:validator:executable-jar
+          java -jar specification/validator/build/libs/wff-validator.jar 4 "$GITHUB_WORKSPACE/app/src/main/res/raw/watchface.xml"
+
       - name: Build debug APK
         run: gradle :app:assembleDebug
 
