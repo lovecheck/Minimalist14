@@ -12,13 +12,18 @@
                 </TimeText>
             </DigitalClock>
 
-            <PartText x="322" y="207" width="92" height="42">
-                <Text align="CENTER">
-                    <Font family="SYNC_TO_DEVICE" size="30" color="#FFB0B0B0">
-                        <Template>%s<Parameter expression="[SECOND_Z]" /></Template>
-                    </Font>
-                </Text>
-            </PartText>
+            <!-- Small orange seconds marker orbiting the outer edge once per minute.
+                 14px is one third of the planned 42px current-date highlight. -->
+            <Group name="seconds_orbit" x="0" y="0" width="450" height="450"
+                pivotX="0.5" pivotY="0.5">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Transform target="angle" value="[SECOND] * 6" />
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Ellipse x="218" y="6" width="14" height="14">
+                        <Fill color="#FFFF7A00" />
+                    </Ellipse>
+                </PartDraw>
+            </Group>
 
             <!-- Calendar is intentionally not faked: rolling 14-day date arithmetic
                  must be implemented and validated before release. -->
